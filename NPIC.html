@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NPIC - វិទ្យាស្ថានជាតិពហុបច្ចេកទេសកម្ពុជា</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kantumruy Pro', sans-serif; }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('Screenshot 2026-07-23 021030.jpg') center / cover no-repeat fixed;
+            min-height: 100vh;
+        }
+
+        .main { width: 100%; min-height: 100vh; padding-bottom: 40px; }
+
+        /* Navigation Bar */
+        .navbar { width: 90%; margin: auto; padding: 20px 0; display: flex; align-items: center; justify-content: space-between; }
+        .logo { color: #ff7200; font-size: 30px; letter-spacing: 1px; cursor: pointer; font-weight: 700; }
+        .menu ul { display: flex; list-style: none; }
+        .menu ul li { margin: 0 12px; }
+        .menu ul li a { text-decoration: none; color: #fff; font-weight: 600; font-size: 14px; transition: color 0.3s; }
+        .menu ul li a:hover, .menu ul li a.active { color: #ff7200; }
+
+        /* Search Bar & Auto-suggestions */
+        .search-box { position: relative; display: flex; align-items: center; }
+        .srch { background: rgba(0, 0, 0, 0.6); border: 1px solid #ff7200; color: #fff; padding: 8px 12px; font-size: 13px; border-radius: 5px 0 0 5px; outline: none; width: 220px; }
+        .srch::placeholder { color: #ccc; }
+        .btn { background: #ff7200; border: 1px solid #ff7200; color: #fff; padding: 8px 15px; font-size: 13px; border-radius: 0 5px 5px 0; cursor: pointer; transition: background 0.3s; }
+        .btn:hover { background: #e06400; }
+
+        .suggestions-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: rgba(20, 20, 20, 0.95);
+            border: 1px solid #ff7200;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            max-height: 250px;
+            overflow-y: auto;
+            z-index: 99;
+            display: none;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+        }
+        .suggestion-item {
+            padding: 10px 12px;
+            color: #fff;
+            font-size: 13px;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255,114,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .suggestion-item:hover {
+            background: rgba(255, 114, 0, 0.3);
+            color: #ff7200;
+        }
+        .suggestion-item span.cat {
+            font-size: 10px;
+            background: #ff7200;
+            color: #000;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-left: auto;
+        }
+
+        /* Container & Grid */
+        .container { width: 90%; margin: 30px auto 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; }
+        .content { width: 62%; color: #fff; }
+        .content h1 { font-size: 36px; line-height: 1.3; text-shadow: 2px 2px 8px #000; }
+        .content h1 span { color: #ff7200; }
+        .content .par { margin: 15px 0 20px; font-size: 14px; line-height: 1.8; color: #eee; text-shadow: 1px 1px 5px #000; }
+
+        .info-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 25px; }
+        .card { background: rgba(0, 0, 0, 0.65); border-left: 4px solid #ff7200; border-radius: 6px; padding: 12px 15px; cursor: pointer; transition: 0.3s; }
+        .card:hover { transform: translateY(-3px); background: rgba(255, 114, 0, 0.25); }
+        .card h3 { color: #ff7200; font-size: 15px; margin-bottom: 5px; }
+        .card p { color: #ddd; font-size: 12px; line-height: 1.5; }
+
+        /* Embedded Google Map Section */
+        .main-map-section {
+            background: rgba(0, 0, 0, 0.75);
+            border: 1px solid rgba(255, 114, 0, 0.4);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+        .main-map-section h3 {
+            color: #ff7200;
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .map-frame {
+            width: 100%;
+            height: 280px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #ff7200;
+        }
+        .map-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .btn-group { display: flex; gap: 15px; }
+        .cn, .cn-outline { display: inline-block; padding: 10px 25px; border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 15px; cursor: pointer; transition: 0.3s; border: none; }
+        .cn { background: #ff7200; color: #fff; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); }
+        .cn:hover { background: #e06400; transform: translateY(-2px); }
+        .cn-outline { background: transparent; border: 2px solid #ff7200; color: #fff; padding: 8px 23px; }
+        .cn-outline:hover { background: #ff7200; color: #fff; }
+
+        /* Form section */
+        .form { width: 320px; background: rgba(0, 0, 0, 0.85); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 25px; text-align: center; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6); }
+        .form h2 { width: 100%; background: #fff; color: #ff7200; font-size: 17px; padding: 10px 0; border-radius: 20px; margin-bottom: 20px; }
+        .form input { width: 100%; height: 40px; background: transparent; border: none; border-bottom: 1px solid #ff7200; color: #fff; font-size: 13px; margin-bottom: 20px; outline: none; }
+        .form input::placeholder { color: #aaa; }
+        .btnn { width: 100%; height: 40px; background: #ff7200; border: none; font-size: 15px; border-radius: 10px; cursor: pointer; color: #fff; font-weight: bold; transition: background 0.3s; margin-top: 5px; }
+        .btnn:hover { background: #e06400; }
+        .form .link { font-size: 13px; padding-top: 15px; color: #fff; line-height: 1.5; }
+        .form .link a { text-decoration: none; color: #ff7200; font-weight: bold; }
+        .liw { padding: 15px 0 10px; color: #ccc; font-size: 12px; }
+        .icons { display: flex; justify-content: center; gap: 12px; }
+        .icons a { text-decoration: none; color: #fff; }
+        .icons ion-icon { font-size: 24px; transition: 0.2s; }
+        .icons ion-icon:hover { color: #ff7200; transform: scale(1.15); }
+
+        /* Modal View */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: #181818; border: 2px solid #ff7200; color: #fff; padding: 25px; border-radius: 10px; max-width: 650px; width: 90%; max-height: 85vh; overflow-y: auto; }
+        .modal-content h3 { color: #ff7200; margin-bottom: 12px; font-size: 20px; border-bottom: 1px solid rgba(255,114,0,0.3); padding-bottom: 5px; }
+        .modal-content p, .modal-content ul { font-size: 14px; line-height: 1.7; color: #ddd; margin-bottom: 15px; }
+        .modal-content ul { padding-left: 20px; }
+        
+        .close-btn { background: #ff7200; color: #fff; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; float: right; font-weight: bold; margin-top: 10px; }
+        .close-btn:hover { background: #e06400; }
+
+        .search-highlight { background-color: #ff7200; color: #000; font-weight: bold; padding: 0 4px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <nav class="navbar">
+            <div class="icon"><h2 class="logo" id="logoBtn">NPIC</h2></div>
+            <div class="menu">
+                <ul id="navMenu">
+                    <li><a href="#" class="nav-link active" data-key="home">ទំព័រដើម</a></li>
+                    <li><a href="#" class="nav-link" data-key="about">អំពីយើង</a></li>
+                    <li><a href="#" class="nav-link" data-key="majors">ជំនាញសិក្សា</a></li>
+                    <li><a href="#" class="nav-link" data-key="admission">ការចុះឈ្មោះ</a></li>
+                    <li><a href="#" class="nav-link" data-key="contact">ទំនាក់ទំនង</a></li>
+                </ul>
+            </div>
+            <div class="search-box">
+                <input class="srch" id="searchInput" type="search" placeholder="ស្វែងរកជំនាញ, ទីតាំង, អាហារូបករណ៍..." autocomplete="off">
+                <button class="btn" id="searchBtn" type="button">ស្វែងរក</button>
+                <div class="suggestions-dropdown" id="suggestionsBox"></div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="content">
+                <h1>វិទ្យាស្ថានជាតិពហុបច្ចេកទេសកម្ពុជា <br><span>(NPIC)</span></h1>
+                <p class="par">
+                    NPIC គឺជាគ្រឹះស្ថានឧត្តមសិក្សាសាធារណៈឈានមុខគេលើការបណ្តុះបណ្តាលបច្ចេកទេស និងវិស្វកម្ម ដោយមានកិច្ចសហប្រតិបត្តិការជាមួយសាធារណរដ្ឋកូរ៉េ។
+                </p>
+
+                <div class="info-cards">
+                    <div class="card" onclick="openDept('it')">
+                        <h3>💻 ដេប៉ាតឺម៉ង់ IT & Computer</h3>
+                        <p>អភិវឌ្ឍន៍ Software, Web/Mobile App, Networking, និង Cybersecurity។</p>
+                    </div>
+                    <div class="card" onclick="openDept('elec')">
+                        <h3>⚡ ដេប៉ាតឺម៉ង់ អគ្គិសនី & អេឡិចត្រូនិក</h3>
+                        <p>ប្រព័ន្ធអគ្គិសនី, Automation, PLC, IoT (Arduino/ESP32) និង Robotics។</p>
+                    </div>
+                    <div class="card" onclick="openDept('mech')">
+                        <h3>🛠️ ដេប៉ាតឺម៉ង់ វិស្វកម្មមេកានិច</h3>
+                        <p>គ្រឿងយន្តរថយន្ត, CAD/CAM Design, មេកានិចរោងចក្រ និង CNC Machining។</p>
+                    </div>
+                    <div class="card" onclick="openDept('civil')">
+                        <h3>🏗️ ដេប៉ាតឺម៉ង់ សំណង់ស៊ីវិល</h3>
+                        <p>រចនាប្លង់ស្ថាបត្យកម្ម 2D/3D, វិស្វកម្មគ្រឹះសំណង់ និងការគ្រប់គ្រងដ្ឋាន។</p>
+                    </div>
+                </div>
+
+                <!-- Google Map Section With Direct Location Query -->
+                <div class="main-map-section">
+                    <h3>📍 ទីតាំង NPIC ( ផ្លូវទំនប់កប់ស្រូវ, ភ្នំពេញ)</h3>
+                    <div class="map-frame">
+                        <iframe src="https://maps.google.com/maps?q=HQXX%2BHR%2C%20Phnom%20Penh&t=&z=16&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="cn" id="applyBtn">ចុះឈ្មោះចូលរៀន</button>
+                    <button class="cn-outline" id="scholarshipBtn">ព័ត៌មានអាហារូបករណ៍</button>
+                </div>
+            </div>
+
+            <div class="form">
+                <h2>ចុះឈ្មោះ</h2>
+                <form id="loginForm">
+                    <input type="email" id="userEmail" placeholder="អត្តលេខនិស្សិត / អ៊ីមែល" required>
+                    <input type="password" id="userPass" placeholder="ពាក្យសម្ងាត់" required>
+                    <button class="btnn" type="submit">ចូលប្រព័ន្ធ</button>
+                </form>
+                <p class="link">មិនទាន់មានគណនី?<br><a href="#" id="registerBtn">ចុះឈ្មោះបង្កើតគណនី </a>នៅទីនេះ</p>
+                <p class="liw">តាមដាន NPIC តាមរយៈ</p>
+                <div class="icons">
+                    <a href="https://facebook.com" target="_blank" title="Facebook"><ion-icon name="logo-facebook"></ion-icon></a>
+                    <a href="https://instagram.com" target="_blank" title="Instagram"><ion-icon name="logo-instagram"></ion-icon></a>
+                    <a href="https://youtube.com" target="_blank" title="YouTube"><ion-icon name="logo-youtube"></ion-icon></a>
+                    <a href="https://google.com" target="_blank" title="Google"><ion-icon name="logo-google"></ion-icon></a>
+                    <a href="https://npic.edu.kh" target="_blank" title="NPIC Website"><ion-icon name="globe-outline"></ion-icon></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <h3 id="modalTitle">ចំណងជើង</h3>
+            <div id="modalBody">ព័ត៌មានលម្អិត...</div>
+            <button class="close-btn" onclick="closeModal()">បិទ</button>
+        </div>
+    </div>
+
+    <script>
+        // Expanded Database with Search Keywords
+        const npicData = {
+            home: { 
+                title: "ទំព័រដើម - វិទ្យាស្ថានជាតិពហុបច្ចេកទេសកម្ពុជា", 
+                category: "ទូទៅ",
+                keywords: ["npic", "home", "ទំព័រដើម", "សាលា", "វិទ្យាស្ថាន", "cambodia"],
+                html: "<p>សូមស្វាគមន៍មកកាន់វិទ្យាស្ថានជាតិពហុបច្ចេកទេសកម្ពុជា (NPIC)! យើងជាមជ្ឈមណ្ឌលបណ្តុះបណ្តាលបច្ចេកទេស និងវិស្វកម្មឈានមុខគេ ដែលបំពាក់ដោយឧបករណ៍ និងបន្ទប់អនុវត្តទំនើបស្របតាមស្តង់ដារអន្តរជាតិ។</p>" 
+            },
+            about: { 
+                title: "អំពី NPIC (National Polytechnic Institute of Cambodia)", 
+                category: "ព័ត៌មាន",
+                keywords: ["about", "អំពីយើង", "ប្រវត្តិ", "koica", "កូរ៉េ", "ទីតាំង"],
+                html: `<p><strong>ប្រវត្តិបង្កើត៖</strong> ត្រូវបានបង្កើតឡើងក្នុងឆ្នាំ ២០០៥ ក្រោមការឧបត្ថម្ភគាំទ្រ និងសហប្រតិបត្តិការរវាងរាជរដ្ឋាភិបាលកម្ពុជា និងសាធារណរដ្ឋកូរ៉េ (KOICA)។</p>
+                       <p><strong>ទីតាំង៖</strong>, ភូមិស្រែរាចាស់, សង្កាត់សំរោងក្រោម, ផ្លូវទំនប់កប់ស្រូវ, ភ្នំពេញ </p>` 
+            },
+            location: {
+                title: "📍 ទីតាំង និងផែនទី Google Maps NPIC",
+                category: "ទីតាំង",
+                keywords: ["map", "location", "google map", "ទីតាំង", "ផ្លូវទំនប់កប់ស្រូវ", "សំរោងក្រោម", "ស្រែរាចាស់", "អាសយដ្ឋាន", "កប់ស្រូវ"],
+                html: `<p><strong> Plus Code:</strong>Phnom Penh</p>
+                       <p><strong>អាសយដ្ឋានពេញលេញ៖</strong> ភូមិស្រែរាចាស់, សង្កាត់សំរោងក្រោម, ផ្លូវទំនប់កប់ស្រូវ, ខណ្ឌពោធិ៍សែនជ័យ, រាជធានីភ្នំពេញ </p>
+                       <p><strong>ចំណុចសម្គាល់៖</strong> ស្ថិតនៅលើផ្លូវទំនប់កប់ស្រូវ ជិតស្តុបព្រែកព្នៅ និងតំបន់សេដ្ឋកិច្ចពិសេស។</p>`
+            },
+            majors: { 
+                title: "កម្រិតសិក្សា និងកម្រិតសញ្ញាបត្រ", 
+                category: "ការសិក្សា",
+                keywords: ["degree", "bachelor", "diploma", "បរិញ្ញាបត្រ", "សញ្ញាបត្រ", "ថ្នាក់សិក្សា", "វគ្គខ្លី"],
+                html: "<p>NPIC ផ្តល់ជូនការសិក្សាជាច្រើនកម្រិត៖</p><ul><li><strong>ថ្នាក់បរិញ្ញាបត្រវិស្វកម្ម (Bachelor Degree):</strong> រយៈពេល ៤ ឆ្នាំ</li><li><strong>ថ្នាក់បរិញ្ញាបត្ររង/បច្ចេកទេស (Higher Diploma):</strong> រយៈពេល ២ ឆ្នាំ</li><li><strong>វគ្គបណ្តុះបណ្តាលខ្លីៗ (Short Courses):</strong> ១ខែ ទៅ ៦ខែ</li></ul>" 
+            },
+            admission: { 
+                title: "លក្ខខណ្ឌ និងការចុះឈ្មោះចូលរៀន", 
+                category: "ការចុះឈ្មោះ",
+                keywords: ["admission", "apply", "register", "ចុះឈ្មោះ", "ចូលរៀន", "បាក់ឌុប", "លក្ខខណ្ឌ"],
+                html: "<p><strong>លក្ខខណ្ឌជ្រើសរើស៖</strong></p><ul><li>សិស្សដែលប្រឡងជាប់ ឬធ្លាក់សញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិ (បាក់ឌុប)</li><li>មានបំណងចង់រៀនជំនាញបច្ចេកទេស និងវិស្វកម្មពិតប្រាកដ</li></ul><p><strong>ឯកសារត្រូវយកមក៖</strong> សញ្ញាបត្រ ឬលិខិតបញ្ជាក់ការសិក្សា, សំបុត្រកំណើត, និងរូបថត 4x6 (៤ សន្លឹក)។</p>" 
+            },
+            contact: { 
+                title: "ព័ត៌មានទំនាក់ទំនង NPIC", 
+                category: "ទំនាក់ទំនង",
+                keywords: ["contact", "phone", "email", "លេខទូរស័ព្ទ", "ទំនាក់ទំនង", "អ៊ីមែល", "facebook", "website"],
+                html: `<p>📍 <strong>អាសយដ្ឋាន៖</strong>  ភូមិស្រែរាចាស់, សង្កាត់សំរោងក្រោម, ផ្លូវទំនប់កប់ស្រូវ, ភ្នំពេញ</p>
+                       <p>📞 <strong>លេខទូរស័ព្ទ៖</strong> 023 353 562 / 012 888 999</p>
+                       <p>🌐 <strong>គេហទំព័រ៖</strong> www.npic.edu.kh</p>
+                       <p>📧 <strong>អ៊ីមែល៖</strong> info@npic.edu.kh</p>` 
+            },
+            it: { 
+                title: "💻 ដេប៉ាតឺម៉ង់ បច្ចេកវិទ្យាព័ត៌មាន (IT)", 
+                category: "ជំនាញ",
+                keywords: ["it", "computer", "software", "web", "html", "css", "js", "python", "network", "cybersecurity", "mobile app", "coding", "កុំព្យូទ័រ"],
+                html: "<p>បណ្តុះបណ្តាលលើជំនាញស្នូលទំនើបៗ៖</p><ul><li><strong>Software & Web Development:</strong> HTML/CSS, JavaScript, Python, PHP, Database</li><li><strong>Network & Cyber Security:</strong> ការរៀបចំប្រព័ន្ធ Internet, Cisco Router/Switch</li><li><strong>Mobile App Development:</strong> អភិវឌ្ឍន៍កម្មវិធីលើ Android & iOS</li></ul>" 
+            },
+            elec: { 
+                title: "⚡ ដេប៉ាតឺម៉ង់ អគ្គិសនី និង អេឡិចត្រូនិក", 
+                category: "ជំនាញ",
+                keywords: ["elec", "electrical", "electronic", "plc", "automation", "iot", "arduino", "esp32", "robotics", "អគ្គិសនី", "អេឡិចត្រូនិក", "ប្រព័ន្ធបញ្ជា"],
+                html: "<p>បណ្តុះបណ្តាលលើជំនាញអនុវត្តជាក់ស្តែង៖</p><ul><li><strong>Industrial Automation:</strong> ប្រព័ន្ធបញ្ជា PLC, SCADA, និង Sensor</li><li><strong>Microcontrollers & IoT:</strong> Arduino, ESP32, STM32, និងការបង្កើត Smart System</li><li><strong>Electrical Power:</strong> ការតដំឡើងបណ្តាញអគ្គិសនីក្នុងអគារ និងរោងចក្រ</li></ul>" 
+            },
+            mech: { 
+                title: "🛠️ ដេប៉ាតឺម៉ង់ វិស្វកម្មមេកានិច", 
+                category: "ជំនាញ",
+                keywords: ["mech", "mechanical", "auto", "car", "cad", "cam", "cnc", "solidworks", "autocad", "មេកានិច", "រថយន្ត", "គ្រឿងយន្ត", "ផ្សារ"],
+                html: "<p>ផ្តោតលើបច្ចេកវិទ្យាគ្រឿងយន្ត និងរោងចក្រ៖</p><ul><li><strong>Automotive Engineering:</strong> មេកានិច និងប្រព័ន្ធអេឡិចត្រូនិករថយន្តទំនើប</li><li><strong>CAD/CAM Design:</strong> ការរចនាគ្រោងឆ្អឹងគ្រឿងយន្តតាម SolidWorks/AutoCAD</li><li><strong>CNC Machining & Welding:</strong> ការបញ្ជាម៉ាស៊ីន CNC និងការផ្សារកម្រិតខ្ពស់</li></ul>" 
+            },
+            civil: { 
+                title: "🏗️ ដេប៉ាតឺម៉ង់ សំណង់ស៊ីវិល និងស្ថាបត្យកម្ម", 
+                category: "ជំនាញ",
+                keywords: ["civil", "architecture", "structure", "survey", "autocad", "revit", "សំណង់", "ស្ថាបត្យកម្ម", "គូរផ្លង់", "វាស់វែង"],
+                html: "<p>ជំនាញសំខាន់ៗក្នុងវិស័យសំណង់៖</p><ul><li><strong>Civil Engineering:</strong> គណនាគ្រឿងបង្គុំសំណង់ (Structure Design)</li><li><strong>Architecture:</strong> ការគូសប្លង់អគារ 2D/3D (AutoCAD & Revit)</li><li><strong>Surveying:</strong> ការវាស់វែងដីធ្លីដោយប្រើឧបករណ៍ Total Station</li></ul>" 
+            },
+            scholarship: { 
+                title: "🎓 ព័ត៌មានអាហារូបករណ៍ NPIC", 
+                category: "អាហារូបករណ៍",
+                keywords: ["scholarship", "free", "discount", "អាហារូបករណ៍", "រៀនហ្វ្រី", "និទ្ទេស a", "ថវិកាជំនួយ"],
+                html: "<p>វិទ្យាស្ថាន NPIC ផ្តល់ជូនអាហារូបករណ៍ជាច្រើនប្រភេទ៖</p><ul><li><strong>អាហារូបករណ៍ ១០០%៖</strong> សម្រាប់សិស្សប្រឡងបាននិទ្ទេស A, B, C</li><li><strong>អាហារូបករណ៍រាជរដ្ឋាភិបាល៖</strong> សម្រាប់សិស្សក្រីក្រ និងសិស្សមកពីខេត្តឆ្ងាយៗ</li><li><strong>អាហារូបករណ៍ពិសេស៖</strong> ពីក្រុមហ៊ុន និងដៃគូសហការកូរ៉េ</li></ul>" 
+            },
+            short_courses: {
+                title: "⏱️ វគ្គបណ្តុះបណ្តាលខ្លីៗ (Short Courses)",
+                category: "វគ្គខ្លី",
+                keywords: ["short course", "វគ្គខ្លី", "plc", "arduino", "autocad", "python", "graphic design", "វគ្គពិសេស"],
+                html: "<p>NPIC មានបើកបង្រៀនវគ្គខ្លីនៅចុងសប្តាហ៍ និងពេលល្ងាច៖</p><ul><li>ការបញ្ជា PLC និង Industrial Automation</li><li>ការបង្កើត Smart IoT Device ដោយប្រើ ESP32/Arduino</li><li>ការប្រើប្រាស់ AutoCAD 2D/3D & Revit</li><li>វគ្គ Python Programming & Web Design</li></ul>"
+            }
+        };
+
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const suggestionsBox = document.getElementById('suggestionsBox');
+
+        // Live Auto-Suggestion Logic
+        searchInput.addEventListener('input', function() {
+            const query = this.value.trim().toLowerCase();
+            suggestionsBox.innerHTML = '';
+
+            if (query.length === 0) {
+                suggestionsBox.style.display = 'none';
+                return;
+            }
+
+            const matches = [];
+            for (let key in npicData) {
+                const item = npicData[key];
+                const titleMatch = item.title.toLowerCase().includes(query);
+                const keywordMatch = item.keywords.some(k => k.toLowerCase().includes(query));
+
+                if (titleMatch || keywordMatch) {
+                    matches.push({ key: key, ...item });
+                }
+            }
+
+            if (matches.length > 0) {
+                matches.forEach(match => {
+                    const div = document.createElement('div');
+                    div.className = 'suggestion-item';
+                    div.innerHTML = `<div>${match.title}</div><span class="cat">${match.category}</span>`;
+                    div.onclick = () => {
+                        showModal(match.title, match.html);
+                        suggestionsBox.style.display = 'none';
+                        searchInput.value = '';
+                    };
+                    suggestionsBox.appendChild(div);
+                });
+                suggestionsBox.style.display = 'block';
+            } else {
+                suggestionsBox.style.display = 'none';
+            }
+        });
+
+        // Hide dropdown on outside click
+        document.addEventListener('click', function(e) {
+            if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
+                suggestionsBox.style.display = 'none';
+            }
+        });
+
+        // Search Action
+        function performSearch() {
+            const query = searchInput.value.trim().toLowerCase();
+            suggestionsBox.style.display = 'none';
+
+            if (!query) {
+                alert("សូមវាយបញ្ចូលពាក្យគន្លឹះដើម្បីស្វែងរក! (ឧទាហរណ៍៖ IT, ទីតាំង, អាហារូបករណ៍, PLC, Arduino, សំណង់)");
+                return;
+            }
+
+            let resultsHTML = "";
+            let matchCount = 0;
+
+            for (let key in npicData) {
+                const item = npicData[key];
+                const titleMatch = item.title.toLowerCase().includes(query);
+                const keywordMatch = item.keywords.some(k => k.toLowerCase().includes(query));
+                const contentMatch = item.html.toLowerCase().includes(query);
+
+                if (titleMatch || keywordMatch || contentMatch) {
+                    matchCount++;
+                    resultsHTML += `<div style="margin-bottom:20px; padding:12px; background:rgba(255,114,0,0.1); border-left:3px solid #ff7200; border-radius:5px;">
+                        <h4 style="color:#ff7200; font-size:16px; margin-bottom:6px;">${item.title}</h4>
+                        <div>${item.html}</div>
+                    </div>`;
+                }
+            }
+
+            if (matchCount > 0) {
+                showModal(`លទ្ធផលស្វែងរក៖ "${query}" (រកឃើញ ${matchCount})`, resultsHTML);
+            } else {
+                showModal(`លទ្ធផលស្វែងរក៖ "${query}"`, `<p style="color:#ff4d4d;">រកមិនឃើញទិន្នន័យដែលទាក់ទងនឹង "${query}" ទេ។</p><p>ពាក្យគន្លឹះដែលអ្នកអាចស្វែងរកបាន៖ <strong>IT, អគ្គិសនី, មេកានិច, សំណង់, ទីតាំង, ផ្លូវទំនប់កប់ស្រូវ, អាហារូបករណ៍, ចុះឈ្មោះ, វគ្គខ្លី, Arduino, PLC, លេខទូរស័ព្ទ</strong></p>`);
+            }
+        }
+
+        searchBtn.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(); });
+
+        // Navigation links handler
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                const key = link.getAttribute('data-key');
+                if(npicData[key]) showModal(npicData[key].title, npicData[key].html);
+            });
+        });
+
+        function openDept(deptKey) {
+            if(npicData[deptKey]) showModal(npicData[deptKey].title, npicData[deptKey].html);
+        }
+
+        document.getElementById('logoBtn')?.addEventListener('click', () => location.reload());
+        document.getElementById('applyBtn')?.addEventListener('click', () => showModal(npicData.admission.title, npicData.admission.html));
+        document.getElementById('scholarshipBtn')?.addEventListener('click', () => showModal(npicData.scholarship.title, npicData.scholarship.html));
+        document.getElementById('registerBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            showModal("បង្កើតគណនីនិស្សិតថ្មី", "<p>សូមអញ្ជើញមកកាន់ការិយាល័យព័ត៌មានវិទ្យានៃ NPIC ឬបំពេញទម្រង់បែបបទនិស្សិតថ្មីដើម្បីទទួលបានគណនី Student Portal។</p>");
+        });
+
+        const loginForm = document.getElementById('loginForm');
+        loginForm?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('userEmail').value;
+            showModal("ការចូលប្រព័ន្ធជោគជ័យ", `<p style="color:#4BB543;">សូមស្វាគមន៍មកកាន់ NPIC Student Portal!</p><p>អត្តលេខ/អ៊ីមែល៖ <strong>${email}</strong></p>`);
+            loginForm.reset();
+        });
+
+        function showModal(title, bodyHtml) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalBody').innerHTML = bodyHtml;
+            document.getElementById('infoModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('infoModal');
+            if (event.target == modal) closeModal();
+        }
+    </script>
+</body>
+</html>
